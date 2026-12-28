@@ -4,12 +4,6 @@
   font-weight: 100 900;
 }
 @font-face {
-  font-family: Fraunces;
-  src: url(assets/fraunces-latin-standard-italic.woff2);
-  font-style: italic;
-  font-weight: 100 900;
-}
-@font-face {
   font-family: 'DM Sans';
   src: url(assets/dm-sans-latin-wght-normal.woff2);
   font-weight: 100 900;
@@ -53,7 +47,6 @@ header, footer, nav, .section-head {
   font-weight: 550;
 }
 header, footer { padding-block: 1.55rem; }
-header { border-bottom: 1px solid var(--ink); }
 footer { border-top: var(--rule); }
 .brand {
   display: flex;
@@ -64,7 +57,6 @@ footer { border-top: var(--rule); }
 }
 .brand::before { content: ''; background: url(assets/book.svg) center/contain no-repeat; width: 1.48em; height: 1.35em; }
 nav { gap: 2.2rem; }
-.source { border-left: var(--rule); padding-left: 2rem; }
 .source span { font: 1.1rem Arial, sans-serif; }
 .hero, .opener {
   display: grid;
@@ -72,23 +64,6 @@ nav { gap: 2.2rem; }
   grid-template-columns: 54% 46%;
   padding-block: clamp(3rem, 5vw, 4.75rem);
 }
-.label {
-  font: 600 .79rem/1.4 'Courier New', monospace;
-  text-transform: uppercase;
-  letter-spacing: .105em;
-  margin-bottom: 1.35rem;
-}
-.byline { display: flex; align-items: center; gap: .75rem; }
-.byline::before {
-  content: '';
-  width: 1.6rem;
-  height: 1.6rem;
-  background: var(--orange);
-  clip-path: polygon(41% 0,58% 0,58% 29%,81% 8%,92% 20%,71% 42%,100% 42%,100% 59%,71% 59%,92% 81%,81% 92%,58% 71%,58% 100%,41% 100%,41% 71%,19% 92%,8% 81%,29% 59%,0 59%,0 42%,29% 42%,8% 20%,19% 8%,41% 29%);
-  transform: rotate(9deg);
-}
-em { position: relative; font-weight: 500; margin-left: .045em; }
-em svg { position: absolute; left: 0; bottom: -.06em; width: 98%; color: var(--orange); }
 .intro { font-size: clamp(1.12rem, 1.55vw, 1.31rem); max-width: min(24em, 94%); margin-block: 1.6rem 1.9rem; }
 .hero .intro { max-width: min(26em, 94%); text-wrap: balance; }
 .button {
@@ -104,8 +79,7 @@ em svg { position: absolute; left: 0; bottom: -.06em; width: 98%; color: var(--o
 .button span { font: 1.45rem/1 Arial, sans-serif; }
 .button:hover { background: #b3370c; text-decoration: none; }
 .section-head { gap: 1.5rem; margin: 0 0 1.7rem; }
-.section-head::after { content: ''; border-top: var(--rule); flex: 1; }
-fieldset { margin: 0; padding: 0; display: flex; order: 1; border: var(--rule); border-radius: .55rem; }
+fieldset { margin: 0; padding: 0; display: flex; border: var(--rule); border-radius: .55rem; }
 legend, input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
 label { width: 2.55rem; height: 2.3rem; display: grid; place-items: center; cursor: pointer; border-radius: .46rem; }
 label svg { width: 1.15rem; }
@@ -163,6 +137,7 @@ p + p { margin-top: 1em; }
 .opener { grid-template-columns: 61% 36%; justify-content: space-between; border-bottom: var(--rule); }
 .opener h1 { font-size: clamp(3rem, 5.6vw, 5rem); }
 .opener .intro { margin-bottom: 0; }
+.byline { font-size: .95rem; color: #545049; }
 article { margin: 3.5rem auto; max-width: 35em; font-size: 1.25rem; line-height: 1.72; }
 article h2 { margin: 1.5em 0 .6em; font-size: 1.85rem; }
 article > p:first-child { font: 450 1.6rem/1.45 var(--display); letter-spacing: -.02em; }
@@ -196,13 +171,11 @@ article .original { font-size: 1rem; margin-top: 2.5rem; }
   .hero, .opener, #about { grid-template-columns: 1fr; gap: 2rem; padding-block: 2.4rem; }
   .hero, .opener { justify-items: center; text-align: center; }
   .hero img, .opener .plate { width: min(90%, 25rem); }
-  .byline { justify-content: center; }
   h1, .opener h1 { font-size: min(11.2vw, 4rem); }
   h2 { font-size: 1.9rem; }
   .intro { margin: 1.3rem auto 1.5rem; }
   .brand { font-size: 1.45rem; }
   nav { gap: 1.2rem; }
-  .source { padding-left: 1.2rem; }
   header, footer { padding-block: 1.15rem; font-size: .92rem; }
   #about { margin-top: 3rem; gap: 1.2rem; }
   article, #about { font-size: 1.13rem; }
@@ -214,7 +187,6 @@ article .original { font-size: 1rem; margin-top: 2.5rem; }
   .comparison div + div { border: 0; padding: 1rem 0 0; border-top: 1px solid #211f1b50; }
   .source { display: none; }
   .section-head { margin-bottom: 1.2rem; gap: 1rem; }
-  .label { font-size: .71rem; margin-bottom: 1rem; }
   .collection { grid-template-columns: 1fr; gap: 2rem; }
   .collection h3 { font-size: 1.55rem; margin-top: .85rem; }
   #essays:has(#list:checked) .plate { aspect-ratio: 1; }

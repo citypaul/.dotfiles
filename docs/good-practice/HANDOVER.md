@@ -25,9 +25,13 @@ The local links above assume this dotfiles checkout. For the original, pre-conde
 
 ## Preserve the visual language
 
-- Treat the site as a small illustrated book. Keep the cream paper (`#fcf9f1`), near-black ink (`#211f1b`), fine rules, generous margins and orange marks (`#f35b27`). Use the existing `book.svg`, hand-drawn underline and walking computer, not approximations.
-- Use the bundled Fraunces for headings and italic emphasis, DM Sans for body text, and small monospaced labels for numbering. The reading column is `35em`. Keep the colour of each essay's cover and its worked example in sync.
+Use the version Paul approved on 28 December 2026 as the visual baseline for the standalone site. The earlier prototype at `9f7c167` has the old masthead and a misaligned pencil.
+
+- Treat the site as a small illustrated book. Keep the cream paper (`#fcf9f1`), near-black ink (`#211f1b`), generous margins, orange accents (`#f35b27`), `book.svg` and walking computer. Let the drawings carry the personality. Set the entire title upright. Leave the masthead free of decorative lines, underlines and labels above the title. Place essay bylines below the introduction.
+- Use the bundled Fraunces for headings, DM Sans for body text, and small monospaced labels for numbering. The reading column is `35em`. Keep the colour of each essay's cover and its worked example in sync.
 - The hero is [walker.webp](assets/walker.webp), 1200 × 800. The four spot illustrations are 768 × 512. Their peach, mint, yellow and pink panels come from CSS, **not the images**. The images use `mix-blend-mode: multiply` to let the paper show through.
+
+The cream paper and Fraunces are deliberate choices despite Impeccable flagging them as common defaults. On desktop, align the **book icon**, not the words “Good Practice”, with the left edge of the title. If you redraw the computer, check that the eraser and tip follow one straight line behind it.
 
 ### Brief for a new illustration
 
@@ -49,4 +53,4 @@ Until then, edit the essay HTML directly. If a title or summary changes, update 
 2. Have a fresh reader review the reasoning against the original skill. Check the times and terminology across essays. Address the findings, then review the changed pages again.
 3. Follow **Start reading** through all essays and back to the index. Try the grid/list switch with Tab and the arrow keys. Check visible focus, zoom, image loading and link destinations. Run an accessibility scan on desktop and mobile.
 
-The initial guide passed Chrome layout checks at 16 widths, keyboard and navigation checks, and desktop/mobile axe scans. Those checks were local, not a committed test suite. Safari, Firefox and the eventual hosting environment still need a pass.
+The approved revision passed Chrome layout checks at 16 widths from 320 to 1600 pixels, keyboard and navigation checks, and desktop/mobile axe scans on all five pages. Those checks were local, not a committed test suite. Safari, Firefox and the eventual hosting environment still need a pass.
