@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test-driven development — Good Practice</title>
+  <link rel="icon" href="assets/book.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header><a class="brand" href="index.html">Good Practice</a><a href="index.html#essays">← All essays</a></header>
+  <main>
+    <div class="opener">
+      <div>
+        <p class="label">Essay 01 of 04 · Paul Hammond</p>
+        <h1>Test-driven development</h1>
+        <p class="intro">What a failing test can tell you before you write the code.</p>
+      </div>
+      <div class="plate peach"><img src="assets/essay-0.webp" alt="Traffic lights with arrows tracing a loop."></div>
+    </div>
+    <article>
+      <p>At 7 o’clock, Mae picks seat F7. The cinema gives her ten minutes to pay. At 7:10, with Mae still looking for her card, Jo asks for the same seat. Can Jo have it?</p>
+      <p>You could get quite a way into building a booking system without having to answer that question. Draw a seating plan. Add a countdown. Store the time Mae picked the seat. It all looks like progress.</p>
+      <p>Try writing the test first, though, and you get stuck almost immediately. You have to finish this sentence: “At exactly 7:10, Jo should…”</p>
+      <p>That little pause is the first benefit of test-driven development, or TDD. You’ve found a decision while it still costs nothing to change your mind.</p>
+
+      <h2>Red: see it fail</h2>
+      <p>You ask the cinema manager. “Once the countdown hits zero, we offer the seat to somebody else.” Now you can write a test. A test is just an example the computer can check for you.</p>
+      <aside><strong>Given</strong> Mae holds F7 from 7:00 and hasn’t paid,<br><strong>when</strong> Jo asks for F7 at 7:10,<br><strong>then</strong> Jo gets the hold.</aside>
+      <p>Run it against the current system. It refuses Jo because Mae’s name is still on the seat. Good. You’ve seen the test catch the very thing you mean to change. If it failed because there was no F7 in the seating plan, you’d have learnt nothing about expiry.</p>
+
+      <h2>Green: make that example work</h2>
+      <p>Suppose you let Jo take the seat whenever the previous customer hasn’t paid. The test passes. You can probably see the hole in that solution. Good again. Write down the example that exposes it.</p>
+      <div class="comparison peach">
+        <div><strong>7:09:59</strong>Mae keeps the hold.</div>
+        <div><strong>7:10:00</strong>Jo gets the hold.</div>
+      </div>
+      <p>The first example in that pair now fails. Make the smallest change that satisfies both: an unpaid hold ends when the clock reaches its expiry time. Run both tests again.</p>
+      <p>There’s a reason to go in such small steps. With one failing example, you know which change to make next. With a half-built countdown and a dozen failing tests, you can spend an afternoon working out which failure to believe.</p>
+
+      <h2>Refactor: give the idea a name</h2>
+      <p>Now both examples pass. If the same time comparison crops up in three places, pull it into one question: “Has this hold expired?” Run both tests after each small change. That’s refactoring: changing how the code reads while keeping what it does the same.</p>
+      <p>Notice that neither test asks whether you called a function named “has expired”. They ask who got the seat. You’re free to rearrange the code without rewriting the tests that were supposed to protect you.</p>
+      <p>There’s still a rather important case left. What if Mae <i>did</i> pay at 7:09? Write the ending to that story, watch it fail for the right reason and go round again.</p>
+      <p class="original"><a href="https://github.com/citypaul/.dotfiles/blob/main/claude/.claude/skills/tdd/SKILL.md">Read the original TDD skill ↗</a></p>
+    </article>
+    <nav class="next" aria-label="Continue reading"><a href="index.html#essays">All essays</a><a href="hexagonal-architecture.html">Next: Hexagonal architecture →</a></nav>
+  </main>
+</body>
+</html>

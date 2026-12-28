@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hexagonal architecture — Good Practice</title>
+  <link rel="icon" href="assets/book.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header><a class="brand" href="index.html">Good Practice</a><a href="index.html#essays">← All essays</a></header>
+  <main>
+    <div class="opener">
+      <div>
+        <p class="label">Essay 02 of 04 · Paul Hammond</p>
+        <h1>Hexagonal architecture</h1>
+        <p class="intro">How to keep business rules out of the plumbing.</p>
+      </div>
+      <div class="plate blue"><img src="assets/essay-1.webp" alt="A hexagonal box with two plugs."></div>
+    </div>
+    <article>
+      <p>Mae picked seat F7 on her phone at seven, but she hasn’t paid. At 7:10, Jo asks for F7 at the box office. The website says it’s free. The cashier says it’s taken. Both screens are looking at the same database.</p>
+      <p>Somebody put the ten-minute rule in the website. Somebody else wrote a perfectly reasonable version for the till. One frees an unpaid seat the instant the countdown hits zero. The other waits until the next minute.</p>
+      <p>You could fix the till. Then, next month, the cinema puts a self-service machine in the foyer. Which version will the person building it copy?</p>
+
+      <h2>Draw a line around the decision</h2>
+      <p>Take a sheet of paper. In the middle, write what the cinema does: “Hold this seat for this customer if it’s available.” Include the rule for when a previous hold expires. Draw a line round that.</p>
+      <p>Outside the line, put the things that help you do the job: the website, the till, the clock, the database. You’ve just drawn the interesting part of hexagonal architecture. The six sides are a drawing convention. The distinction that matters is <i>inside</i> and <i>outside</i>.</p>
+      <div class="comparison blue">
+        <div><strong>Outside</strong>Website or till</div>
+        <div><strong>Inside</strong>Hold a seat</div>
+        <div><strong>Outside</strong>Clock and seat records</div>
+      </div>
+
+      <h2>Who gets to choose the words?</h2>
+      <p>The website sends a form. The till sends a key press. A little piece of code for each turns that input into the same request: “Hold F7 for Jo for tonight’s showing.” The agreed way to ask is a <strong>port</strong>. The translator that knows how a particular till works is an <strong>adapter</strong>.</p>
+      <p>The conversation goes the other way too. To make its decision, the booking code needs to ask, “What time is it?” and “Who has F7?” It gets to choose those questions. A database adapter knows which tables to look in. The booking code doesn’t have to.</p>
+      <p>That choice of words is a useful check. If the booking code asks “Run this SQL query”, it still needs to know the database layout. You’ve moved the typing to another file but kept the dependency.</p>
+
+      <h2>Try it without the cinema</h2>
+      <p>For a test, plug in a clock you can set by hand and a seat register that keeps its records in memory. Give Mae the hold at 7:00. Set the clock to 7:10. Ask for F7 on Jo’s behalf. You can test ten minutes of waiting in a fraction of a second.</p>
+      <p>There’s a limit to what that proves. If two tills try to claim the same free seat at once, the real database must accept only one claim. Make that promise part of the port and test it against the real database too.</p>
+      <p>Leave a simple calculation like “Has this hold expired?” alone. A function will do. Save the extra machinery for places where your rules meet something outside your control.</p>
+      <p class="original"><a href="https://github.com/citypaul/.dotfiles/blob/main/claude/.claude/skills/hexagonal-architecture/SKILL.md">Read the original hexagonal architecture skill ↗</a></p>
+    </article>
+    <nav class="next" aria-label="Continue reading"><a href="test-driven-development.html">← Previous essay</a><a href="characterisation-tests.html">Next: Characterisation tests →</a></nav>
+  </main>
+</body>
+</html>

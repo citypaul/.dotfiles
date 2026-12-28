@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ubiquitous language — Good Practice</title>
+  <link rel="icon" href="assets/book.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header><a class="brand" href="index.html">Good Practice</a><a href="index.html#essays">← All essays</a></header>
+  <main>
+    <div class="opener">
+      <div>
+        <p class="label">Essay 04 of 04 · Paul Hammond</p>
+        <h1>Ubiquitous language</h1>
+        <p class="intro">Why using the same words at the counter and in the code matters.</p>
+      </div>
+      <div class="plate pink"><img src="assets/essay-3.webp" alt="Speech bubbles containing a light bulb and a heart."></div>
+    </div>
+    <article>
+      <p>“Cancel all bookings after ten minutes.” Would you be happy to put that instruction into the cinema’s software?</p>
+      <p>The developer who wrote it is quite happy. A booking, to him, is what happens when you click a seat. The woman at the box office goes pale. She’s spent the whole afternoon taking bookings for Saturday night.</p>
+      <p>They agree on how the cinema works. They disagree on what a booking is. If they’d been in separate rooms, they might not have found out until Saturday.</p>
+
+      <h2>Ask for a story, not a definition</h2>
+      <p>“Mae picks F7 at seven. At five past, she pays. What do you call the thing she had at three minutes past? What does she have now?”</p>
+      <p>“We were holding the seat for her. Now she’s got a booking.”</p>
+      <p>There’s a useful distinction hiding in that answer. One thing can expire while the other must survive. Check the distinction with the people who sell the tickets. Once you agree, write it down beside the code.</p>
+      <div class="comparison pink">
+        <div><strong>Hold</strong>We keep a seat for you while you pay.</div>
+        <div><strong>Booking</strong>You’ve paid. The seat is yours for that showing.</div>
+      </div>
+      <p>Now try the instruction again: “Expire unpaid holds after ten minutes.” Someone at the counter can tell you whether that sounds right. A developer can use exactly those words to name a test. That’s the point of ubiquitous language: the same idea keeps its name all the way from a conversation to the running software.</p>
+
+      <h2>Give the words a home</h2>
+      <p>The glossary is where the team records what it has agreed. But writing it down isn’t enough. If the glossary says “hold”, the test says “reservation” and the code says “pending booking”, the next person still has to decide whether those are three different things.</p>
+      <p>Find where each word is used. Ask whether any difference matters. Once the team has decided, update the glossary, tests and internal names together. If a ticket reseller already sends a field called “reservation”, translate it at the edge. Changing the reseller’s agreement takes a separate conversation.</p>
+
+      <h2>How far is everywhere?</h2>
+      <p>Down the corridor, the events team takes bookings for private screenings months before anyone pays. Their use of “booking” is perfectly sensible. Forcing them to adopt the box office definition would make their jobs harder.</p>
+      <p>Keep a shared language within the part of the business where the rules hold. Engineers call that a <strong>bounded context</strong>. You’ve found its edge when an ordinary sentence that works in one room becomes untrue in the next.</p>
+      <p>Try it at your next code review. Read the name of a test out loud. Would the person who asked for the change recognise their own request?</p>
+      <p class="original"><a href="https://github.com/citypaul/.dotfiles/blob/main/claude/.claude/skills/ubiquitous-language/SKILL.md">Read the original ubiquitous language skill ↗</a></p>
+    </article>
+    <nav class="next" aria-label="Continue reading"><a href="characterisation-tests.html">← Previous essay</a><a href="index.html#essays">Back to all essays →</a></nav>
+  </main>
+</body>
+</html>

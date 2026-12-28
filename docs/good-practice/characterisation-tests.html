@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Characterisation tests — Good Practice</title>
+  <link rel="icon" href="assets/book.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header><a class="brand" href="index.html">Good Practice</a><a href="index.html#essays">← All essays</a></header>
+  <main>
+    <div class="opener">
+      <div>
+        <p class="label">Essay 03 of 04 · Paul Hammond</p>
+        <h1>Characterisation tests</h1>
+        <p class="intro">How to change old code when nobody knows quite what it does.</p>
+      </div>
+      <div class="plate yellow"><img src="assets/essay-2.webp" alt="An instant camera printing a photograph."></div>
+    </div>
+    <article>
+      <p>“Nobody’s touched the till code in years. Could you just tidy it up while you’re in there?”</p>
+      <p>Halfway through deleting a messy bit of arithmetic, you realise something. You know the cinema gives people ten minutes to pay. You don’t know how long the till actually gives them. And you’ve just deleted the only evidence.</p>
+      <p>Undo that edit. Before you make the code easier to read, take a picture of what it does. That’s a characterisation test.</p>
+
+      <h2>Write a deliberately wrong answer</h2>
+      <p>In a test, run the original till software with a test showing and a clock you control. Have Mae pick seat F7 at 7:00. Leave it unpaid. At 7:10, ask whether Jo can have it. Tell the test to expect the answer “banana”.</p>
+      <p>Why banana? Because you want the test to fail and print the actual answer. If you work it out by reading the arithmetic, you’re testing your interpretation of the very code you don’t trust.</p>
+      <p>Imagine the till replies “unavailable”. Replace “banana” with “unavailable” and run the test again. It should pass. Now start each run with a fresh copy of Mae’s hold and move the clock around.</p>
+      <div class="comparison yellow">
+        <div><strong>7:10:00</strong>Unavailable</div>
+        <div><strong>7:10:59</strong>Unavailable</div>
+        <div><strong>7:11:00</strong>Available</div>
+      </div>
+      <p>These three results are the photo for our imaginary till. On a real job, only write down answers you’ve watched the real code produce. Keep a note of how you set up the clock and the seat so someone else can take the same photo tomorrow.</p>
+
+      <h2>Are we making a bug permanent?</h2>
+      <p>It feels odd to write a passing test for something you suspect is wrong. Give it an honest name: “Old till still holds an unpaid seat at ten minutes. Check this with the box office.”</p>
+      <aside>A characterisation test says <strong>this happens</strong>. A requirement says <strong>this should happen</strong>. You’re allowed to disagree with the photograph.</aside>
+      <p>Maybe the extra minute was a mistake. Maybe cashiers have spent years telling parents they’ve got time to fetch a wallet from the car. A tidy-up is a poor moment to decide which promise to break.</p>
+
+      <h2>Make two changes, separately</h2>
+      <p>First, simplify the arithmetic. Keep the photos unchanged and run those tests after each edit. If Jo suddenly gets the seat at 7:10, stop. You’ve changed more than the spelling.</p>
+      <p>Then, if the cinema confirms the ten-minute rule, change the tests for 7:10:00 and 7:10:59 to expect “available”. Watch them fail before you change the till. You’re back to <a href="test-driven-development.html">test-driven development</a>.</p>
+      <p>The photographs have done their job once you have tests for the agreed behaviour covering the same ground. At that point you can put the old photos away.</p>
+      <p class="original"><a href="https://github.com/citypaul/.dotfiles/blob/main/claude/.claude/skills/characterisation-tests/SKILL.md">Read the original characterisation tests skill ↗</a></p>
+    </article>
+    <nav class="next" aria-label="Continue reading"><a href="hexagonal-architecture.html">← Previous essay</a><a href="ubiquitous-language.html">Next: Ubiquitous language →</a></nav>
+  </main>
+</body>
+</html>
